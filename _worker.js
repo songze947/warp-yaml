@@ -3771,6 +3771,7 @@ function logVpnGatePoolStats(kvCount, upstreamCount, mergedNodes) {
  * @returns {Promise<object[]>} 带 name 的落地节点数组（可能为空）
  */
 async function loadVPNGatePool(env) {
+    return []; // 已禁用 VPN Gate 落地节点（全部超时）
     // 1) 库存与上游并行；两步各自吞错，互不拖累
     const [cached, csv] = await Promise.all([
         kvJson(env, KV_VPNGATE),      // 直读 KV（不在缓存白名单），失败返回 null
